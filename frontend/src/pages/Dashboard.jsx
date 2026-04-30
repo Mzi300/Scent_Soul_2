@@ -1443,12 +1443,12 @@ const Dashboard = () => {
         productAPI.getSizes(),
         orderAPI.getOrders(),
       ]);
-      const prodList = prodR.data.results || prodR.data;
-      const ordList  = ordR.data.results  || ordR.data;
+      const prodList = Array.isArray(prodR.data.results || prodR.data) ? (prodR.data.results || prodR.data) : [];
+      const ordList  = Array.isArray(ordR.data.results  || ordR.data) ? (ordR.data.results  || ordR.data) : [];
       setProducts(prodList);
-      setCategories(catR.data.results || catR.data);
-      setColors(colR.data.results || colR.data);
-      setSizes(szR.data.results || szR.data);
+      setCategories(Array.isArray(catR.data.results || catR.data) ? (catR.data.results || catR.data) : []);
+      setColors(Array.isArray(colR.data.results || colR.data) ? (colR.data.results || colR.data) : []);
+      setSizes(Array.isArray(szR.data.results || szR.data) ? (szR.data.results || szR.data) : []);
       setOrders(ordList);
 
       // site settings
