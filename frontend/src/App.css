@@ -1,0 +1,40 @@
+/* ── App Container ── */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-container > main {
+  flex: 1;
+}
+
+/* ── Page-Level Transitions ── */
+.home-container,
+.product-list-page,
+.product-detail-page,
+.cart-page,
+.checkout-page,
+.contact-page,
+.info-page,
+.faq-page,
+.request-page {
+  animation: dbFadeIn 0.45s ease-out both;
+}
+
+/* ── Selection Color ── */
+::selection {
+  background: var(--primary);
+  color: white;
+}
+
+/* ── Link Reset ── */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--primary);
+}

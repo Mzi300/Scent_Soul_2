@@ -17,7 +17,19 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('role')->default('CUSTOMER'); // ADMIN, CUSTOMER, STAFF
+            $table->string('phone_number')->nullable();
+            $table->text('address')->nullable();
+            $table->unsignedInteger('points')->default(0);
             $table->rememberToken();
+            $table->timestamps();
+        });
+
+        Schema::create('loyalty_transactions', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->integer('points');
+            $table->string('description');
             $table->timestamps();
         });
 
@@ -42,8 +54,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('users');
-        Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
+        Schema::dropIfExists('password_reset_tokens');
+        Schema::dropIfExists('loyalty_transactions');
+        Schema::dropIfExists('users');
     }
 };
